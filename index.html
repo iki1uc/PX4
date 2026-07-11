@@ -2,59 +2,54 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<title>iki1uc – ROOT</title>
+<title>PX4 – Achse</title>
 
 <style>
-body { background:#000; color:#0f0; font-family:monospace; }
-h1, h2 { color:#6cf; }
-a { color:#6cf; display:block; margin:10px 0; }
-pre { background:#111; border:1px solid #333; padding:10px; }
-hr { border:1px solid #333; margin:25px 0; }
+body{background:#000;color:#0f0;font-family:monospace;padding:20px;}
+pre{background:#111;padding:20px;border:1px solid #333;}
+input{background:#111;color:#0f0;border:1px solid #333;padding:6px;width:120px;}
+button{background:#111;color:#0f0;border:1px solid #333;padding:8px 16px;margin-left:10px;}
 </style>
 </head>
 
 <body>
 
-<h1>iki1uc – ROOT</h1>
-<p>Creator‑Root und öffentliche Identität des Systems</p>
+<h1>PX4 – Achse</h1>
 
-<hr>
+<p>Input:</p>
+<input id="inp" type="number" step="0.01" value="1">
+<button onclick="runPX4()">RUN</button>
 
-<h2>Identität</h2>
-<pre>
-CORE = iki1uc
-VERSION = 1.0
-CODE = RAW
-LAGE = ROOT / Creator / NC
-STATUS = Online
-</pre>
+<pre id="out">Bereit...</pre>
 
-<hr>
+<script>
+// PX4 – eigene Achsenfunktion
+function PX4(x){
+  return {
+    zustand: x,
+    winkel: x * 4,
+    raum: x + 4,
+    zeit: x / 4
+  }
+}
 
-<h2>Module</h2>
-<a href="./ID.html">ID – Identität</a>
-<a href="./modules/Trinity/index.html">Trinity</a>
-<a href="./modules/tri5mix/index.html">tri5mix</a>
-<a href="./modules/grundsystem1.0/index.html">grundsystem1.0</a>
-<a href="./modules/SEEÜ/index.html">SEEÜ</a>
-<a href="./modules/RESPO/index.html">RESPO</a>
-<a href="./modules/NC.link/index.html">NC.link</a>
+function runPX4(){
+  const x = parseFloat(inp.value)
+  const r = PX4(x)
 
-<hr>
+  out.textContent =
+`PX4 – RESULT
 
-<h2>Visual</h2>
-<a href="./visual/LAGE.html">LAGE‑Visual</a>
-<a href="./visual/Orbit.html">Orbit‑Visual</a>
-<a href="./visual/Identity.html">Identity‑Visual</a>
+Input: ${x}
 
-<hr>
+Zustand = ${r.zustand}
+Winkel  = ${r.winkel}
+Raum    = ${r.raum}
+Zeit    = ${r.zeit}
 
-<h2>Hinweis</h2>
-<pre>
-iki1uc ist der Ursprung.
-Alle anderen Module sind Ableitungen.
-Keine Engine‑Mechanismen werden hier dargestellt.
-</pre>
+FINAL = Achse aktiv`
+}
+</script>
 
 </body>
 </html>
